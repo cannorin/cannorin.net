@@ -25,13 +25,12 @@
       "quoteStyle": "double"
     }
   },
+  "markdown": {
+    "formatter": {
+      "formatEmbeds": false
+    }
+  },
   "overrides": [
-    {
-      "includes": ["**/*.md"],
-      "formatter": {
-        "enabled": false
-      }
-    },
     {
       "includes": ["**/*.svelte", "**/*.md"],
       "linter": {

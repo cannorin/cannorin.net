@@ -1,4 +1,5 @@
 ---
+
 title: 任意長のタプルをサポートする SRTP 制約の書き方
 description: F# の SRTP で任意長のタプル型を構築・操作する方法を解説
 date: !!timestamp 2019-12-25T00:00:00.0000000+09:00
@@ -8,7 +9,7 @@ tags: ["F#", "SRTP"]
 
 この記事は [以前 Qiita に投稿した記事](https://qiita.com/cannorin/items/aaf6abb2a7c1bc7793d4) の転載です．
 
-------
+---
 
 あんまり一般受けするようなネタが思いつかなかったので，SRTP をゴリゴリ書いてる人向けの記事になってしまいました．ごめんなさい……
 
@@ -18,17 +19,17 @@ FSharpPlus で現在開発中の，[型レベルリテラルでの依存型エ�
 
 F# においてタプル型は，
 
-* 7-tuple までは `System.Tuple` の1〜7個版を用いる．
-* 8-tuple 以上は ```Sytem.Tuple`8``` の8個目に，8番目以降の要素をネストさせて入れる．ちょうど 8-tuple の場合は，8番目は ```System.Tuple`1``` に入れる．
+- 7-tuple までは `System.Tuple` の1〜7個版を用いる．
+- 8-tuple 以上は ``Sytem.Tuple`8`` の8個目に，8番目以降の要素をネストさせて入れる．ちょうど 8-tuple の場合は，8番目は ``System.Tuple`1`` に入れる．
 
 という内部表現になっている．例えば，
 
-* `int*int*int` は ```System.Tuple`3[System.Int32,System.Int32,System.Int32]```
-* `int*int*int*int*int*int*int*int` は ```System.Tuple`8[.., System.Tuple`2[System.Int32, System.Int32]]```
+- `int*int*int` は ``System.Tuple`3[System.Int32,System.Int32,System.Int32]``
+- `int*int*int*int*int*int*int*int` は ``System.Tuple`8[.., System.Tuple`2[System.Int32, System.Int32]]``
 
 となる．単純な型レベルリストになっていないので SRTP で分解・構成するのは難しい．
 
-しかも面倒なことに，F# の型システム上ではタプルと ```System.Tuple``` による表現は **8-tuple 以上の時のみ** 区別される．つまり，以下のようになる:
+しかも面倒なことに，F# の型システム上ではタプルと `System.Tuple` による表現は **8-tuple 以上の時のみ** 区別される．つまり，以下のようになる:
 
 ```fsharp
 > let (a,b,c) = System.Tuple<_,_,_>(1,2,3);;
@@ -48,7 +49,7 @@ but here has type
 
 ```
 
-つまり，```Sytem.Tuple`8``` で n-tuple (n>7) の内部表現を作っても，それを n-tuple 型として扱うことはできない．
+つまり，``Sytem.Tuple`8`` で n-tuple (n>7) の内部表現を作っても，それを n-tuple 型として扱うことはできない．
 
 ## 黒魔術 `retype`
 
@@ -106,7 +107,7 @@ let inline whenNestedTuple (t: 't) =
 //           ^t : (member get_Rest :  ^t -> 'tr)
 ```
 
-これは，```System.Tuple`8``` には7番目の要素までに対応する `Item1` ~ `Item7` というプロパティと8番目の要素が入った `Rest` というプロパティがあることを利用して，それぞれを分解するための関数だ．
+これは，``System.Tuple`8`` には7番目の要素までに対応する `Item1` ~ `Item7` というプロパティと8番目の要素が入った `Rest` というプロパティがあることを利用して，それぞれを分解するための関数だ．
 わざわざ member constraints を使って書いているのは，SRTP は内部表現の型のみを見るので，8-tuple でも 9-tuple でも使えるからだ．
 
 ```fsharp

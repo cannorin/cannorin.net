@@ -1,4 +1,5 @@
 ---
+
 title: F# で型クラス
 description: F# の言語機能の隠された真の力をお伝えするために、とりあえずは Haskell の do-notation のようなものを実現してみせよう
 date: !!timestamp 2018-02-14T03:54:24+09:00

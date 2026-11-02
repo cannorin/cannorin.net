@@ -1,4 +1,5 @@
 ---
+
 title: Dependent Types と Refinement Types の違い
 description: Dependent Types (依存型) と Refinement Types (篩型) は目指すところは似ているが，導入スタイルに根本的な違いがある
 date: !!timestamp 2018-07-07T05:42:46+09:00
@@ -18,17 +19,17 @@ Refinement types は (Curry-style typing のように) extrinsic で，Dependent
 
 一般に，プログラム言語への型の導入スタイルには Curry-style と Church-style の2種類がある．
 
-* Curry-style: 型付けは *既に存在する項を* 分類するもの
+- Curry-style: 型付けは _既に存在する項を_ 分類するもの
 
-* Church-style: *項が存在するとは* 型付けされているということ
+- Church-style: _項が存在するとは_ 型付けされているということ
 
-前者は動的型付き言語での型アノテーションなどが当てはまり，型アノテーションを全部取り除いたとしてもプログラムの意味は全く変わらない．それは型というものが *外因的に(extrinsically)* 追加されたものだから．
+前者は動的型付き言語での型アノテーションなどが当てはまり，型アノテーションを全部取り除いたとしてもプログラムの意味は全く変わらない．それは型というものが _外因的に(extrinsically)_ 追加されたものだから．
 
-後者は一般的な静的型付き言語が当てはまり，その中では型検査が通らないプログラムは invalid である．それは型というものがそもそも言語の一部 (計算対象となる "項") であり，*内因的に(intrinsically)* 存在しているものだから．
+後者は一般的な静的型付き言語が当てはまり，その中では型検査が通らないプログラムは invalid である．それは型というものがそもそも言語の一部 (計算対象となる "項") であり，_内因的に(intrinsically)_ 存在しているものだから．
 
 ## Dependent Types
 
-Dependent types とは，項に *依存して* 決まる型である．
+Dependent types とは，項に _依存して_ 決まる型である．
 
 たとえば，Idris における固定長リスト(ベクトル)の定義は次のような形をしている．
 
@@ -44,7 +45,7 @@ data Vect : Nat -> Type -> Type where
 
 ## Refinement Types
 
-Refinement types とは型を述語で *修飾する* ものである．
+Refinement types とは型を述語で _修飾する_ ものである．
 
 たとえば，Liquid Haskell において `Data.Vector` を長さで修飾するには次のようにする．
 
@@ -66,13 +67,13 @@ Dependent types と大きく違うのは，こちらでは(実行時に)行わ�
 
 Dependent types は言語の一部である．一方，refinement types は言語の外側にある．この関係は Church-style typing と Curry-style typing との関係と同じかたちをしている．
 
-そもそも Curry-style は型なしの項を *修飾* しているものであるから，refinement terms と呼ぶこともできる．一方 Church-style を雑に (type-)dependent terms と呼んでもそんなに間違ってはいないだろう(そもそも term/value-dependent types である)．
+そもそも Curry-style は型なしの項を _修飾_ しているものであるから，refinement terms と呼ぶこともできる．一方 Church-style を雑に (type-)dependent terms と呼んでもそんなに間違ってはいないだろう(そもそも term/value-dependent types である)．
 
 これを使えば，プログラム言語のスタイルを dependent/refinement，types/terms で 2x2 通り (+依存型も篩型もないもの) に大まかに分類することができる．
 
-|              | D. Types | R. Types | (None) |
-| ------------ | -------- | -------- | ------ |
-| **D. Terms** | Dependent ML | Liquid Haskell | (ML) |
-| **R. Terms** | NuPRL | ??? | (LISP) |
+|              | D. Types     | R. Types       | (None) |
+| ------------ | ------------ | -------------- | ------ |
+| **D. Terms** | Dependent ML | Liquid Haskell | (ML)   |
+| **R. Terms** | NuPRL        | ???            | (LISP) |
 
 なお，dependent types と refinement types を両方持っていてもよく，F* などがそのような言語で実用的なものの例である．

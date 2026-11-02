@@ -1,4 +1,5 @@
 ---
+
 title: 部室 Wi-Fi を支える技術
 description: 認証コンセントはクソ
 date: !!timestamp 2019-12-22T00:00:00.0000000+09:00
