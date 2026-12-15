@@ -10,6 +10,7 @@ import rehypeKatex from "rehype-katex-svelte";
 import remarkFootnotes from "remark-footnotes";
 import remarkMath from "remark-math";
 import { defineConfig } from "vite";
+import { highlighter } from "./highlight";
 
 export default defineConfig({
   plugins: [
@@ -20,6 +21,7 @@ export default defineConfig({
       preprocess: [
         mdsvex({
           extensions: [".md"],
+          highlight: { highlighter },
           remarkPlugins: [remarkMath, remarkFootnotes],
           // shortcut: mdsvex and rehype resolve different unified types, remove the cast when their types converge
           rehypePlugins: [
